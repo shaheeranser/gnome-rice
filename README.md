@@ -2,7 +2,7 @@
 
 A small, reversible GNOME Shell setup, applied with one command:
 
-- **Swipe between apps** on a single workspace: three fingers left/right switch the focused window, three fingers up opens the Overview, four fingers left/right switch workspace ([Touchpad Gesture Customization](https://extensions.gnome.org/extension/7850/touchpad-gesture-customization/)).
+- **Swipe between apps** on a single workspace: three fingers left/right switch the focused window, three fingers up opens the Overview; workspace switching is deliberately left to the keyboard (Super+Page Up/Down) ([Touchpad Gesture Customization](https://extensions.gnome.org/extension/7850/touchpad-gesture-customization/)).
 - **A real app launcher** that lists every app, independent of the dock ([ArcMenu](https://extensions.gnome.org/extension/3628/arcmenu/)). Super is left alone unless you ask (`--super`).
 - **A global menu** in the top bar: the focused app's menu (File, Edit, ...) ([Orbit Global Menu](https://extensions.gnome.org/extension/11414/global-menu/)), plus the Places menu.
 - Optional: hide apps' own in-window menu bars (VS Code and forks, Slack), and apply settings for Dash to Dock, Blur My Shell, Just Perfection and AppIndicator.
@@ -29,7 +29,7 @@ The repo is cloned to `~/.local/share/gnome-rice` (override with `RICE_DIR`).
 ## Requirements
 
 - **GNOME Shell 50 on Wayland.** The bundled extensions are pinned for it (Touchpad Gesture Customization: 49-51, ArcMenu: 45-51, Orbit: 48-51). The installer warns on other versions.
-- A touchpad that reports three- and four-finger gestures (libinput).
+- A touchpad that reports three-finger gestures (libinput).
 - Tools: `git`, `python3`, `unzip`, `dconf`, `gsettings`, `gnome-extensions` (ships with `gnome-shell`), plus `curl` for the one-liner. Fedora: `sudo dnf install git python3 unzip dconf`.
 - No root is needed to run the setup; nothing outside your home directory is touched.
 
