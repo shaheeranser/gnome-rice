@@ -22,6 +22,9 @@ SPEC = {
 # never export: personal data, history, hardware names
 DENY = re.compile(r"(pinned-apps|favorite-apps|app-picker-layout|playback-history|history|layout-json|github-username|"
                   r"preferred-monitor|appchooser|welcome-dialog|last-selected|recently-installed|enabled-extensions|disabled-extensions)")
+# never copy the live value: a different value breaks login. workspaces-in-app-grid=false makes Just Perfection
+# call .connect on Dash to Dock's startup placeholder dash and error out.
+FORCE = {"just-perfection": {"workspaces-in-app-grid": "true"}}
 
 for name, parts in SPEC.items():
     lines = ["# Exported from the live desktop by scripts/save-config.sh. Personal and machine-specific keys are omitted."]
@@ -49,7 +52,10 @@ for name, parts in SPEC.items():
                 key = ln.split("=", 1)[0]
                 if DENY.search(key) or (allow is not None and key not in allow):
                     continue
-                buf.append(ln)
+                if key in FORCE.get(name, {}):
+                    buf.append(f"{key}={FORCE[name][key]}")
+                else:
+                    buf.append(ln)
         flush()
     open(f"{out}/{name}.ini", "w").write("\n".join(lines) + "\n")
     print(f"{name}: {n} keys")
