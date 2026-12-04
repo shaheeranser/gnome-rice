@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # One-shot installer.
 #   curl -fsSL https://raw.githubusercontent.com/shaheeranser/gnome-rice/main/install.sh | bash -s -- -y
-#   or, from a clone:  ./install.sh [-y] [--theme] [--extras] [--app-menus]
+#   or, from a clone:  ./install.sh [-y] [--extras] [--app-menus]
 # Clones (or updates) the repo into ~/.local/share/gnome-rice, snapshots your GNOME settings, then applies the setup.
-# --theme first runs scripts/install-themes.sh; --app-menus afterwards runs scripts/app-menus.sh. All options are passed to scripts/apply-all.sh except --app-menus.
+# --app-menus runs scripts/app-menus.sh afterwards. All other options are passed to scripts/apply-all.sh.
 set -euo pipefail
 REPO_URL=${RICE_REPO:-https://github.com/shaheeranser/gnome-rice.git}
 DEST=${RICE_DIR:-$HOME/.local/share/gnome-rice}
@@ -21,7 +21,6 @@ app_menus=0; args=()
 for a in "$@"; do
   case $a in
     --app-menus) app_menus=1 ;;
-    --theme) "$DEST/scripts/install-themes.sh"; args+=("$a") ;;
     *) args+=("$a") ;;
   esac
 done

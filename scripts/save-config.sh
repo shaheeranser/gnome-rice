@@ -16,7 +16,6 @@ SPEC = {
     "global-menu": [(E + "globalmenu/", None)],
     "workspaces": [("/org/gnome/mutter/", {"dynamic-workspaces"}),
                    ("/org/gnome/desktop/wm/preferences/", {"num-workspaces", "focus-mode"})],
-    "theme": [("/org/gnome/desktop/interface/", {"gtk-theme", "icon-theme"}), (E + "user-theme/", None)],
     "overview-keys": [("/org/gnome/shell/keybindings/", {"toggle-overview"})],
 }
 # never export: personal data, history, hardware names

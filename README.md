@@ -6,7 +6,7 @@ A small, reversible GNOME Shell setup, applied with one command:
 - **Super opens the app grid**, and **Super+W opens the window Overview** ([Start Overlay in Application View](https://extensions.gnome.org/extension/5040/start-overlay-in-application-view/) changes only the Super key).
 - **A global menu** in the top bar ([Global Menu for GNOME](https://github.com/ShiroOSL/global-menu-for-gnome)).
 - **One static workspace**, plus `scripts/workspace.sh` to add or remove workspaces from the command line.
-- Optional: the Orchis GTK/Shell theme and Fluent icons (`--theme`), settings for Dash to Dock, Blur My Shell, Just Perfection and AppIndicator (`--extras`), and hiding apps' own in-window menu bars (`--app-menus`).
+- Optional: settings for Dash to Dock, Blur My Shell, Just Perfection and AppIndicator (`--extras`), and hiding apps' own in-window menu bars (`--app-menus`).
 
 Every change is snapshotted first and can be rolled back.
 
@@ -20,7 +20,6 @@ Or from a clone: `./install.sh`. Without `-y` it prints what it will do and asks
 
 | Option | Effect |
 |---|---|
-| `--theme` | install Orchis and Fluent (needs `git` and network), then select them. Needs the User Themes extension. |
 | `--extras` | apply settings for Dash to Dock, Blur My Shell, Just Perfection, AppIndicator; enable Continuum |
 | `--app-menus` | hide in-window menu bars of VS Code, Cursor, Antigravity and Slack (backed up; `scripts/app-menus.sh restore` undoes it) |
 
@@ -41,7 +40,6 @@ Not shipped, install from your distro or [extensions.gnome.org](https://extensio
 
 | Extension | Needed for | Fedora package |
 |---|---|---|
-| User Themes | `--theme` (the Shell theme) | `gnome-shell-extension-user-theme` |
 | Dash to Dock | `--extras` | `gnome-shell-extension-dash-to-dock` |
 | Blur My Shell | `--extras` | `gnome-shell-extension-blur-my-shell` |
 | Just Perfection | `--extras` | `gnome-shell-extension-just-perfection` |
@@ -88,6 +86,5 @@ Rollback restores the settings and the enabled-extension list; it does not delet
 | `scripts/save-config.sh` | export your live settings into `profiles/` |
 | `scripts/workspace.sh` | add/remove workspaces |
 | `extensions/workspace-control@ricing.local/` | Overview workspaces pill (`docs/workspace-control.md`) |
-| `scripts/install-themes.sh` | install Orchis and Fluent (pinned commits) |
 | `scripts/app-menus.sh` | hide in-app menu bars; `restore` undoes |
 | `manifests/`, `profiles/` | the steps and the settings they load (only the GNOME dconf paths listed in `scripts/lib.sh` can be written) |
