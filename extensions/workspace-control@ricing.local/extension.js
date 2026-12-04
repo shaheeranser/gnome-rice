@@ -63,6 +63,12 @@ export default class WorkspaceControlExtension extends Extension {
         this._addTile = null;
         this._removeTile = null;
 
+        if (this._workspacesDisplay) {
+            this._workspacesDisplay.visible = true;
+            this._workspacesDisplay.reactive = true;
+        }
+        this._workspacesDisplay = null;
+
         if (this._box) {
             this._box._wcSuppress = false;
             this._box._updateShouldShow?.();
@@ -94,8 +100,9 @@ export default class WorkspaceControlExtension extends Extension {
         this._initialized = true;
         this._box = controls._thumbnailsBox;
         this._layout = controls.layout_manager;
+        this._workspacesDisplay = controls._workspacesDisplay ?? null;
         this._stateAdjustment = controls._stateAdjustment ?? null;
-        log(`[workspace-control] init: thumbs=${!!this._box} layout=${!!this._layout}`);
+        log(`[workspace-control] init: thumbs=${!!this._box} layout=${!!this._layout} wsDisplay=${!!this._workspacesDisplay}`);
 
         this._addTile = this._makeTile('list-add-symbolic', () => this._add());
         this._removeTile = this._makeTile('list-remove-symbolic', () => this._remove());
@@ -155,6 +162,7 @@ export default class WorkspaceControlExtension extends Extension {
         this._on(Main.overview, 'showing', () => {
             this._box._updateShouldShow?.();
             this._overrideShowAppsIcon();
+            this._syncAppGrid();
             this._settle();
         });
         this._on(Main.overview, 'shown', () => this._settle());
@@ -214,11 +222,22 @@ export default class WorkspaceControlExtension extends Extension {
         if (!this._stateAdjustment || !this._box)
             return;
         const appGrid = this._stateAdjustment.value >= APP_GRID_STATE - 0.5;
-        if (appGrid === this._appGrid)
-            return;
-        this._appGrid = appGrid;
+
+        // Apply every time, not only on change: ControlsManager.prepareToEnterOverview()
+        // calls _workspacesDisplay.show(), so an early return would leave it visible.
         this._box._wcSuppress = appGrid;
         this._box._updateShouldShow?.();
+        // Zeroing the box height alone does not hide the workspaces view: WorkspacesDisplay
+        // has no clip_to_allocation, so its children paint past the degenerate box. Hide it.
+        if (this._workspacesDisplay) {
+            this._workspacesDisplay.visible = !appGrid;
+            this._workspacesDisplay.reactive = !appGrid;
+        }
+
+        if (appGrid !== this._appGrid) {
+            this._appGrid = appGrid;
+            log(`[workspace-control] app-grid=${appGrid}`);
+        }
         this._schedulePosition();
     }
 
