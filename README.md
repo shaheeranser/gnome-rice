@@ -55,6 +55,7 @@ The installer warns when something it enables is missing; it never fails on that
 ## Workspaces and keys
 
 - `scripts/workspace.sh count | add | remove | set N` changes the number of workspaces right away. GNOME has no command to create one, but with static workspaces the count is a setting. Windows on a removed workspace move to the last remaining one.
+- The **Workspace Control** extension adds `+` / `−` tiles at the end of the Overview's workspace row to add or remove workspaces, and hides the workspace strip in the app grid. No top-bar icon. See `docs/workspace-control.md`.
 - Super+W is the Overview key (`org.gnome.shell.keybindings toggle-overview`). Super+S is Quick Settings and Super+O is the rotation lock in GNOME 50, so they are not used. Change it in `profiles/overview-keys.ini` or Settings > Keyboard.
 
 ## Keeping the repo in sync with your desktop
@@ -86,6 +87,7 @@ Rollback restores the settings and the enabled-extension list; it does not delet
 | `scripts/snapshot.sh`, `rollback.sh`, `panic.sh` | checkpoint, restore, emergency off-switch (all work from a TTY) |
 | `scripts/save-config.sh` | export your live settings into `profiles/` |
 | `scripts/workspace.sh` | add/remove workspaces |
+| `extensions/workspace-control@ricing.local/` | Overview workspaces pill (`docs/workspace-control.md`) |
 | `scripts/install-themes.sh` | install Orchis and Fluent (pinned commits) |
 | `scripts/app-menus.sh` | hide in-app menu bars; `restore` undoes |
 | `manifests/`, `profiles/` | the steps and the settings they load (only the GNOME dconf paths listed in `scripts/lib.sh` can be written) |

@@ -9,7 +9,7 @@ mode=${1:-apply}
 root=${XDG_STATE_HOME:-$HOME/.local/state}/ricing/app-config
 
 if [[ $mode == restore ]]; then
-  b=$(ls -d "$root"/*/ 2>/dev/null | sort | tail -n1 || true); [[ -n $b ]] || { echo "no backup in $root" >&2; exit 1; }
+  b=$(ls -d "$root"/*/ 2>/dev/null | while read -r d; do [[ -f $d/manifest.tsv ]] && echo "$d"; done | sort | tail -n1 || true); [[ -n $b ]] || { echo "no backup in $root" >&2; exit 1; }
   while IFS=$'\t' read -r orig rel; do cp -p "$b/$rel" "$orig" && echo "restored $orig"; done < "$b/manifest.tsv"
   exit 0
 fi
