@@ -7,7 +7,7 @@
 #             (install them first, see README)
 # Undo: scripts/rollback.sh before-all   (works from a TTY too)
 . "$(dirname "$0")/lib.sh"
-steps=(swipe-windows global-menu super-appgrid workspaces workspace-control)
+steps=(swipe-windows global-menu super-appgrid workspaces workspace-control panel-order)
 for a in "$@"; do
   case $a in
     -y) export YES=1 ;;

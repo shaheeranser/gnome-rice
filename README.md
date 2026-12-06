@@ -5,6 +5,7 @@ A small, reversible GNOME Shell setup, applied with one command:
 - **Swipe between apps** on a single workspace: three fingers left/right switch the focused window, three fingers up opens the Overview ([Touchpad Gesture Customization](https://extensions.gnome.org/extension/7850/touchpad-gesture-customization/)).
 - **Super opens the app grid**, and **Super+W opens the window Overview** ([Start Overlay in Application View](https://extensions.gnome.org/extension/5040/start-overlay-in-application-view/) changes only the Super key).
 - **A global menu** in the top bar ([Global Menu for GNOME](https://github.com/ShiroOSL/global-menu-for-gnome)).
+- **Running-app icons** (AppIndicator tray) at the far left of the top bar, directly right of the Places menu.
 - **One static workspace**, plus `scripts/workspace.sh` to add or remove workspaces from the command line.
 - Optional: settings for Dash to Dock, Blur My Shell, Just Perfection and AppIndicator (`--extras`), and hiding apps' own in-window menu bars (`--app-menus`).
 
@@ -86,5 +87,6 @@ Rollback restores the settings and the enabled-extension list; it does not delet
 | `scripts/save-config.sh` | export your live settings into `profiles/` |
 | `scripts/workspace.sh` | add/remove workspaces |
 | `extensions/workspace-control@ricing.local/` | Overview workspaces pill (`docs/workspace-control.md`) |
+| `extensions/panel-order@ricing.local/` | Places first in the top bar, tray icons after it (`docs/panel-order.md`) |
 | `scripts/app-menus.sh` | hide in-app menu bars; `restore` undoes |
 | `manifests/`, `profiles/` | the steps and the settings they load (only the GNOME dconf paths listed in `scripts/lib.sh` can be written) |

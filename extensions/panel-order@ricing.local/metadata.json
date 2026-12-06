@@ -1,0 +1,7 @@
+{
+  "uuid": "panel-order@ricing.local",
+  "name": "Panel Order",
+  "description": "Keeps the AppIndicator tray icons at the end of the top bar's left box, directly after the Places menu.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "version": 1
+}
